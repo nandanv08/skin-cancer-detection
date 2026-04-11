@@ -1,0 +1,15 @@
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.streamlit/secrets.toml
+checkpoints/
+*.pth
+*.csv
+.idea/
+.vscode/
