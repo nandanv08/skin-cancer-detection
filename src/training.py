@@ -18,7 +18,6 @@ from sklearn.metrics import (
     accuracy_score, precision_score, recall_score,
     f1_score, confusion_matrix, classification_report
 )
-from tqdm import tqdm
 
 try:
     import timm  # for EfficientNet
@@ -254,8 +253,7 @@ def _run_epochs(model, train_loader, val_loader, criterion,
         # ── Train ────────────────────────────────────────────────────────
         model.train()
         train_loss, train_correct, train_total = 0.0, 0, 0
-        for imgs, labels in tqdm(train_loader, desc=f"  Epoch {epoch} [Train]",
-                                 leave=False):
+        for imgs, labels in train_loader:
             imgs, labels = imgs.to(device), labels.to(device)
             optimizer.zero_grad()
             outputs = model(imgs)
@@ -342,7 +340,7 @@ def evaluate_model(model: nn.Module, val_loader,
     model.to(device)
     all_preds, all_labels = [], []
 
-    for imgs, labels in tqdm(val_loader, desc="Evaluating"):
+    for imgs, labels in val_loader:
         imgs   = imgs.to(device)
         outputs = model(imgs)
         preds   = outputs.argmax(dim=1).cpu().numpy()
